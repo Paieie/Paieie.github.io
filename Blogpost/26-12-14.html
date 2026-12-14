@@ -31,12 +31,57 @@
 				<!-- Main -->
 					<section id="main" class="wrapper">
 						<div class="inner">
-							<h1 class="major" style="margin-bottom: 0;">A Generic Page</h1>
-							<p style="margin-top: 0;">Published date: xx/xx/xxxx</p>
+							<h1 class="major" style="margin-bottom: 0;">Learning Log #1</h1>
+							<p style="margin-top: 0;">Published date: 12/14/2026</p>
 
 							<!-- Content -->
-							<h3>Heading</h3>
-							<p> text</p>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;While studying networking concepts through documentation and theoretical exercises has helped me understand how different protocols work, I wanted to take things a step further by implementing them in a simulated network environment.
+								<br><br>
+								&nbsp;&nbsp;&nbsp;&nbsp;For this project, I created a network topology using Cisco Packet Tracer that incorporated four major networking concepts: Open Shortest Path First (OSPF), Dynamic Host Configuration Protocol (DHCP), Network Address Translation (NAT), and Inter-VLAN Routing.
+								<br><br>
+								&nbsp;&nbsp;&nbsp;&nbsp;My goal was not only to configure these technologies but also to understand how they interact with one another to establish communication across different networks.
+								The following video shows my configuration process and the results of my testing, demonstrating that the network is functioning as expected.
+
+							</p>
+							
+							<div style = "display: flex; justify-content: center;">
+								<iframe 
+								width="560" height="315" 
+								src="https://www.youtube.com/embed/_sj-sYFb7Io?si=lcB5SCdWNlmiyCfw" 
+								title="YouTube video player" 
+								frameborder="0" 
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+								referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+								</iframe>
+							</div>
+							<br>
+
+							<h3>Understanding the Network Topology</h3>
+							<img src="blogfiles/Log1_topology.png" alt="Network Topology" style="display: block; margin-left: auto; margin-right: auto; width: 80%;">
+							<br>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;The setup for today's lab included HQ, the branch office, and ISP. Each PC belonged to different department that needed different VLANs, and the routers were configured to route traffic between these VLANs. The HQ router was configured to provide NAT services, allowing devices on the internal network to access external resources. 
+								Both routers belonged in the same Area (Area 0) for OSPF to work properly. The routers in each area also acted as a DHCP servers to provide IP addresses to the PCs in the network.
+							</p>
+
+							<h3>Configuration and Implementation</h3>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;The lab had 4 phases, each targeting the topics I mentioned earlier. 
+								The first phase was to setup the VLAN configuration on the switches and assign the correct ports to each VLAN.
+								At the same time, VLAN connection between switch and router will be done through the Router on a Stick configuration to save on the amount of connections needed. 
+								The second phase was to configure the DHCP servers on both routers and verify that the PCs were receiving the correct IP addresses.
+								The third phase was to configure OSPF on both routers and verify that the routing tables were populated correctly.
+								Finally, the fourth phase was to configure NAT on the HQ router and verify that the PCs could access external resources.
+							</p>
+
+							<h3>Challenges and Troubleshooting</h3>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;
+							</p>
+							<h3>Testing and Verification</h3>
+							<h3>Key Takeaways</h3>
+							
 						</div>
 					</section>
 
