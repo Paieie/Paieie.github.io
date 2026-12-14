@@ -1,0 +1,142 @@
+<!DOCTYPE HTML>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Sophia Cu</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<nav>
+					<ul>
+                        <li><a href="../homepage.html" >Home</a></li>
+                        <li><a href="../blogpage.html" class="active">Blog</a></li>
+                        <li><a href="../projectpage.html">Projects</a></li>
+					</ul>
+				</nav>
+			</header>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<section id="main" class="wrapper">
+						<div class="inner">
+							<h1 class="major" style="margin-bottom: 0;">Learning Log #1</h1>
+							<p style="margin-top: 0;">Published date: 12/14/2026</p>
+
+							<!-- Content -->
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;While studying networking concepts through documentation and theoretical exercises has helped me understand how different protocols work, I wanted to take things a step further by implementing them in a simulated network environment.
+								<br><br>
+								&nbsp;&nbsp;&nbsp;&nbsp;For this project, I created a network topology using Cisco Packet Tracer that incorporated four major networking concepts: Open Shortest Path First (OSPF), Dynamic Host Configuration Protocol (DHCP), Network Address Translation (NAT), and Inter-VLAN Routing.
+								<br><br>
+								&nbsp;&nbsp;&nbsp;&nbsp;My goal was not only to configure these technologies but also to understand how they interact with one another to establish communication across different networks.
+								The following video shows my configuration process and the results of my testing, demonstrating that the network is functioning as expected.
+
+							</p>
+							
+							<div style = "display: flex; justify-content: center;">
+								<iframe 
+								width="560" height="315" 
+								src="https://www.youtube.com/embed/_sj-sYFb7Io?si=lcB5SCdWNlmiyCfw" 
+								title="YouTube video player" 
+								frameborder="0" 
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+								referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+								</iframe>
+							</div>
+							<br>
+
+							<h3>Understanding the Network Topology</h3>
+							<img src="blogfiles/Log1_topology.png" alt="Network Topology" style="display: block; margin-left: auto; margin-right: auto; width: 80%;">
+							<br>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;The setup for today's lab included HQ, the branch office, and ISP. Each PC belonged to different department that needed different VLANs, and the routers were configured to route traffic between these VLANs. The HQ router was configured to provide NAT services, allowing devices on the internal network to access external resources. 
+								Both routers belonged in the same Area (Area 0) for OSPF to work properly. The routers in each area also acted as their respective DHCP servers to provide IP addresses to the PCs in the network.
+							</p>
+
+							<h3>Configuration and Implementation</h3>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;The lab had 4 phases, each targeting the topics I mentioned earlier. 
+								The first phase was to setup the VLAN configuration on the switches and assign the correct ports to each VLAN.
+								At the same time, VLAN connection between switch and router will be done through the Router on a Stick (ROAS) configuration to save on the amount of connections needed. 
+								The second phase was to configure the DHCP servers on both routers and verify that the PCs were receiving the correct IP addresses.
+								The third phase was to configure OSPF on both routers and verify that the routing tables were populated correctly.
+								Finally, the fourth phase was to configure NAT on the HQ router and verify that the PCs could access external resources.
+							</p>
+
+							<h3>Challenges and Troubleshooting</h3>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;During the lab assignment I faced a few challenges, which I will go through by phase:
+								<br><br>
+								<u>&nbsp;Phase 2 - DHCP Configuration</u>
+								<br>
+								&nbsp;&nbsp;&nbsp;&nbsp;At this part, I noticed that after finishing all of my configurations, the devices did not receive their IPv4 addresses. After checking the configurations, I thought that I had not configured the correct network on some of the DHCP pools when using the command "show ip dhcp pool" to check the DHCP pools.
+								But then upon checking the video, I typed in POOL4 and POOL40 that had the 198.168.40.0 network. But even after I "changed" the "network" of the DHCP pool, the devices still did not receive their IP addresses.
+								I doubled check this by using the command "show ip dhcp binding" on the routers to see the list of devices that had received their IP addresses.
+								Seeing as there were none, I tried to go to each PC and used the command "ipconfig /renew" to force the PC to request for an IP address and it worked. 
+								However, upon double checking the video, I noticed that the PCs were using static IPv4 rather than DHCP which may have been the reason why it did not initate to searching for an IP address. 
+								<br><br>
+								<u>&nbsp;Phase 4 - NAT Translation</u>
+								<br>
+								&nbsp;&nbsp;&nbsp;&nbsp;During this phase, I noticed that the PCs were unable to ping 8.8.8.8 successfully even without using the translation.
+								Before starting the lab, I was the one that added the end devices, switches, and routers.
+								When setting up the ISP, I forgot to configure an ip route back to the departments. 
+								After seeing realizing there was no ip route from pinging the ISP router, I added the ip route and all PCs were able to ping 8.8.8.8, however the router did not translate any of the pings. 
+								To check if it was successful, I used the command "show ip nat translations" and "show ip nat statistics". The translation table was blank and the router failed all their translation from the statistics. 
+								I doubled check my code by going through "show running-config | section nat" and whether I inputted the right network in the ACL.
+								Everything seemed to be correct, but I still was unable to translate the traffic. I ended up reviewing the steps into adding NAT overload and then realized I did not connect the subinterfaces.
+								Because of that I realized that I was not using the interfaces the vlans were using. I then included the interfaces into "ip nat inside" and HQ PCs were able to translate traffic. However even with that, the PCs in the branch office didn't work, only for me to realize that I needed to include the vlan network into the access-list for it to work. 
+								To resolve it I permitted the ACL to include their networks to resolve it.
+							</p>
+							<h3>Key Takeaways</h3>
+							<p style="text-align: justify;">
+								&nbsp;&nbsp;&nbsp;&nbsp;This lab practice was helpful into gauging not only how I configured networks, but how to troubleshoot when things go wrong. 
+								My takeaways are that knowing show commands are really helpful into gaining visibility into what went wrong or missing to resolve them. 
+								I wouldn't have been able to resolve the issues I encountered without having any clues or information to go through. 
+								Another is to always double check what I configured to make sure I actually solved the problem. 
+								If I tested my ISP connection beforehand, I would have seen the issue beforehand to make sure that it does not effect the actual lab. 
+								Finally is more practice with labs. 
+								For the issue with VLANS I need more practice into working with VLANs I was so used with only having one interface that it completely slipped my mind. 
+								Similarly with the PCs I didn't notice I needed to check if the PC needed to be confirmed to accept DHCP that I spent a lot of time figuring out how to resolve it. 
+								There are many things that I could only learn by having hands-on practice, by practicing more, I can get better and not repeat the same mistakes again.
+						</div>
+					</section>
+
+				<!-- Move to next item
+					<section style="text-align: center;">
+						<a href="../blogpage.html" ><<</a>  |  <a href="../blogpage.html" >>></a>
+					</section> -->
+
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer" class="wrapper alt">
+				<div class="inner">
+					<ul class="menu">
+						<li>&copy; Untitled. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
